@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CD Green Future GmbH — Photovoltaikanlagen Wien, NÖ & Burgenland</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;--navy2:#0F1F3D;--solar:#F5C518;--solar2:#E8B400;
+  --green:#2ECC71;--white:#FFFFFF;--off:#F7F8FA;--gray:#6B7A99;
+  --light:#E8ECF4;--border:rgba(255,255,255,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--white);color:var(--navy);font-size:16px;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(10,22,40,0.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:68px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-icon{width:36px;height:36px;background:var(--solar);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.nav-brand-text{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--white);letter-spacing:0.04em;line-height:1}
+.nav-brand-text span{color:var(--solar)}
+.nav-links{display:flex;align-items:center;gap:1.75rem}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.65);transition:color 0.2s}
+.nav-links a:hover{color:var(--solar)}
+.nav-cta{background:var(--solar)!important;color:var(--navy)!important;padding:9px 20px;border-radius:4px;font-weight:700!important}
+.nav-cta:hover{background:var(--solar2)!important}
+.nav-phone{color:rgba(255,255,255,0.55)!important;font-size:12px!important}
+.hero{min-height:100vh;background:var(--navy);position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 80% 50%,rgba(245,197,24,0.07) 0%,transparent 60%),linear-gradient(160deg,#0A1628 0%,#0F1F3D 60%,#091420 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px}
+.hero-inner{max-width:1200px;margin:0 auto;padding:120px 2rem 80px;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,0.12);border:1px solid rgba(245,197,24,0.3);color:var(--solar);font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:1.5rem}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--solar);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;color:var(--white);line-height:1;letter-spacing:-0.02em;margin-bottom:1.25rem}
+.hero h1 em{font-style:normal;color:var(--solar)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.6);max-width:480px;margin-bottom:2.5rem;font-weight:300;line-height:1.7}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-solar{background:var(--solar);color:var(--navy);border:none;padding:15px 32px;font-size:14px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block;font-family:'Barlow',sans-serif;transition:all 0.2s;box-shadow:0 4px 24px rgba(245,197,24,0.3)}
+.btn-solar:hover{background:var(--solar2);transform:translateY(-1px)}
+.btn-outline-w{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.3);padding:15px 32px;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block;font-family:'Barlow',sans-serif;transition:all 0.2s}
+.btn-outline-w:hover{border-color:var(--solar);color:var(--solar)}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.h-stat h3{font-family:'Barlow Condensed',sans-serif;font-size:2.4rem;font-weight:900;color:var(--solar);line-height:1}
+.h-stat p{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:2px}
+.solar-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:2rem}
+.sc-title{font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:1.25rem}
+.savings-display{font-family:'Barlow Condensed',sans-serif;font-size:3.5rem;font-weight:900;color:var(--solar);line-height:1;margin-bottom:0.4rem}
+.savings-label{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:1.5rem}
+.sc-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.sc-row-label{font-size:13px;color:rgba(255,255,255,0.5)}
+.sc-row-val{font-size:14px;font-weight:700;color:var(--white)}
+.sc-row-val.good{color:var(--green)}
+.sc-bar-wrap{margin-top:1.5rem}
+.sc-bar-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:6px}
+.sc-bar{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.sc-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--solar),var(--green));animation:fillbar 2s ease forwards}
+@keyframes fillbar{from{width:0%}to{width:var(--w)}}
+.sc-foerderung{margin-top:1.25rem;background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.2);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.sc-foerderung span{font-size:12px;color:var(--green);font-weight:600}
+.trust-strip{background:var(--solar);padding:1rem 2rem}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--navy)}
+.trust-item-icon{font-size:18px}
+section{padding:5rem 2rem}
+.s-inner{max-width:1200px;margin:0 auto}
+.s-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--solar2);margin-bottom:0.75rem}
+.s-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--navy);line-height:1.1;margin-bottom:1rem}
+.s-title.light{color:var(--white)}
+.s-lead{font-size:16px;color:var(--gray);max-width:540px;line-height:1.7}
+.s-header{margin-bottom:3rem}
+#leistungen{background:var(--off)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.svc-card{background:var(--white);border-radius:12px;padding:2rem;border:1px solid var(--light);transition:all 0.25s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--solar),var(--green));transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.svc-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(10,22,40,0.12)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-emoji{font-size:2.5rem;margin-bottom:1.25rem;display:block}
+.svc-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:800;color:var(--navy);margin-bottom:0.6rem}
+.svc-card p{font-size:14px;color:var(--gray);line-height:1.65;margin-bottom:1.25rem}
+.svc-link{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--solar2);text-decoration:none}
+#vorteile{background:var(--navy)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.why-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem}
+.why-item{display:flex;gap:1.25rem;align-items:flex-start}
+.why-num{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:900;color:rgba(245,197,24,0.2);line-height:1;min-width:48px;margin-top:-4px}
+.why-item h4{font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px}
+.why-item p{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6}
+.why-visual{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:2.5rem}
+.wv-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.wv-label{font-size:13px;color:rgba(255,255,255,0.5)}
+.wv-val{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;color:var(--solar)}
+.wv-sub{font-size:11px;color:rgba(255,255,255,0.3);text-align:right}
+.foerderung-box{margin-top:1.5rem;background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.2);border-radius:10px;padding:1.25rem;text-align:center}
+.foerderung-box h4{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;color:var(--solar);margin-bottom:4px}
+.foerderung-box p{font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase}
+#kalkulator{background:var(--white)}
+.calc-wrap{background:var(--navy);border-radius:20px;padding:3rem;max-width:800px;margin:0 auto}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.calc-field label{display:block;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:8px}
+.calc-field input,.calc-field select{width:100%;padding:12px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:var(--white);font-size:15px;font-family:'Barlow',sans-serif;outline:none;transition:border-color 0.2s}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--solar)}
+.calc-field select option{background:var(--navy);color:var(--white)}
+.calc-result{background:rgba(245,197,24,0.08);border:1px solid rgba(245,197,24,0.2);border-radius:12px;padding:1.75rem;text-align:center;margin-bottom:1.5rem}
+.cr-main{font-family:'Barlow Condensed',sans-serif;font-size:3.5rem;font-weight:900;color:var(--solar);line-height:1}
+.cr-label{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;margin-bottom:1rem}
+.cr-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid rgba(255,255,255,0.06)}
+.cr-row span:first-child{color:rgba(255,255,255,0.4)}
+.cr-row span:last-child{font-weight:700;color:var(--white)}
+.cr-row span.pos{color:var(--green)}
+.calc-cta{width:100%;padding:15px;background:var(--solar);color:var(--navy);border:none;border-radius:6px;font-size:15px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-family:'Barlow',sans-serif;transition:background 0.2s}
+.calc-cta:hover{background:var(--solar2)}
+#ablauf{background:var(--off)}
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.process-steps::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--solar),var(--green));z-index:0}
+.step{text-align:center;padding:0 1rem;position:relative;z-index:1}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--solar);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;box-shadow:0 0 0 6px var(--off)}
+.step h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.step p{font-size:12px;color:var(--gray);line-height:1.5}
+#referenzen{background:var(--navy)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.testi-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1.75rem}
+.testi-stars{color:var(--solar);font-size:14px;margin-bottom:1rem;letter-spacing:2px}
+.testi-text{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--solar),var(--green));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--navy);flex-shrink:0}
+.testi-name{font-size:13px;font-weight:700;color:var(--white)}
+.testi-loc{font-size:11px;color:rgba(255,255,255,0.35)}
+#kontakt{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.contact-info h2{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;color:var(--navy);margin-bottom:1rem}
+.contact-detail{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.c-icon{width:40px;height:40px;border-radius:8px;background:rgba(245,197,24,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.c-text strong{display:block;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin-bottom:2px}
+.c-text a,.c-text span{font-size:15px;color:var(--navy);text-decoration:none;font-weight:600}
+.c-text a:hover{color:var(--solar2)}
+.foerderung-badge{background:var(--solar);border-radius:10px;padding:1.25rem 1.5rem;margin-top:2rem;display:flex;align-items:center;gap:12px}
+.foerderung-badge h4{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:800;color:var(--navy)}
+.foerderung-badge p{font-size:12px;color:rgba(10,22,40,0.65)}
+.form-box{background:var(--navy);border-radius:16px;padding:2.5rem}
+.form-box h3{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;color:var(--white);margin-bottom:1.5rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;font-size:14px;font-family:'Barlow',sans-serif;color:var(--white);outline:none;transition:border-color 0.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--solar)}
+.fg select option{background:var(--navy)}
+.fg textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-form{width:100%;padding:14px;background:var(--solar);color:var(--navy);border:none;border-radius:6px;font-size:14px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'Barlow',sans-serif;transition:background 0.2s;margin-top:0.5rem}
+.btn-form:hover{background:var(--solar2)}
+.form-ok{display:none;text-align:center;padding:2rem}
+.form-ok p{color:var(--green);font-weight:700;font-size:16px}
+footer{background:#060E1C;color:rgba(255,255,255,0.35);text-align:center;padding:2rem;font-size:12px;line-height:2}
+footer a{color:rgba(255,255,255,0.35);text-decoration:none}
+footer a:hover{color:var(--solar)}
+footer strong{color:var(--solar)}
+.fab{position:fixed;bottom:1.75rem;right:1.75rem;width:58px;height:58px;border-radius:50%;background:var(--solar);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:400;box-shadow:0 4px 24px rgba(245,197,24,0.45);transition:transform 0.2s}
+.fab:hover{transform:scale(1.08)}
+.chat-win{position:fixed;bottom:5.5rem;right:1.75rem;width:360px;max-height:540px;background:var(--white);border-radius:20px;box-shadow:0 12px 60px rgba(0,0,0,0.25);display:flex;flex-direction:column;z-index:399;overflow:hidden;transform:scale(0.88) translateY(16px);opacity:0;pointer-events:none;transition:all 0.25s cubic-bezier(0.34,1.5,0.64,1)}
+.chat-win.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+.ch-head{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:1rem 1.25rem;display:flex;align-items:center;gap:10px}
+.ch-av{width:36px;height:36px;border-radius:50%;background:var(--solar);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ch-info h4{font-size:13px;font-weight:700;margin-bottom:1px}
+.ch-info span{font-size:10px;opacity:0.55}
+.ch-x{margin-left:auto;background:none;border:none;color:white;font-size:20px;cursor:pointer;opacity:0.5;transition:opacity 0.15s}
+.ch-x:hover{opacity:1}
+.ch-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:8px;background:#F4F6FA}
+.msg{max-width:84%;padding:9px 13px;border-radius:12px;font-size:13px;line-height:1.55;animation:mi 0.2s ease}
+@keyframes mi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg.bot{background:var(--white);color:var(--navy);border:1px solid rgba(10,22,40,0.08);border-bottom-left-radius:3px;align-self:flex-start}
+.msg.user{background:var(--navy);color:white;border-bottom-right-radius:3px;align-self:flex-end}
+.msg.typing{opacity:0.5;font-style:italic;color:var(--gray);background:var(--white)}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:0.6rem 1rem;background:#F4F6FA;border-top:1px solid rgba(10,22,40,0.06)}
+.qrb{background:var(--white);border:1px solid rgba(10,22,40,0.15);color:var(--navy);border-radius:12px;padding:4px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;transition:all 0.15s}
+.qrb:hover{background:var(--solar);border-color:var(--solar)}
+.ch-inp{display:flex;gap:8px;padding:0.7rem 1rem;background:var(--white);border-top:1px solid rgba(10,22,40,0.08)}
+.chi{flex:1;border:1.5px solid rgba(10,22,40,0.12);border-radius:18px;padding:8px 14px;font-size:13px;font-family:'Barlow',sans-serif;background:var(--off);outline:none}
+.chi:focus{border-color:var(--solar)}
+.chs{width:36px;height:36px;border-radius:50%;background:var(--solar);border:none;cursor:pointer;color:var(--navy);font-size:16px;font-weight:800;transition:background 0.15s;display:flex;align-items:center;justify-content:center}
+.chs:hover{background:var(--solar2)}
+@media(max-width:900px){
+  .hero-inner,.why-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+}
+@media(max-width:768px){
+  nav{padding:0 1rem}
+  .nav-links a:not(.nav-cta):not(.nav-phone){display:none}
+  section{padding:3.5rem 1.25rem}
+  .calc-grid,.form-row{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .process-steps::before{display:none}
+  .chat-win{width:calc(100vw - 2rem);right:1rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-icon">&#9728;</div>
+    <div class="nav-brand-text">CD <span>Green</span> Future</div>
+  </a>
+  <div class="nav-links">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#vorteile">Vorteile</a>
+    <a href="#kalkulator">Rechner</a>
+    <a href="#referenzen">Referenzen</a>
+    <a class="nav-phone" href="tel:+436601338733">&#128222; +43 660 1338733</a>
+    <a href="#kontakt" class="nav-cta">Angebot anfordern</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><div class="hero-badge-dot"></div> Foerderung bis zu 160 Euro / kWp sichern</div>
+      <h1>Solarenergie fuer <em>Wien</em> &amp; Umgebung</h1>
+      <p class="hero-sub">Photovoltaikanlagen, Stromspeicher und Wallboxen - massgschneidert geplant, professionell installiert. Rundum-Betreuung von CD Green Future.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn-solar">Kostenloses Angebot</a>
+        <a href="#kalkulator" class="btn-outline-w">Ersparnis berechnen</a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><h3>500+</h3><p>Anlagen installiert</p></div>
+        <div class="h-stat"><h3>15 J.</h3><p>Garantie</p></div>
+        <div class="h-stat"><h3>4.9&#9733;</h3><p>Google Bewertung</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="solar-card">
+        <div class="sc-title">Ihre geschaetzte Ersparnis</div>
+        <div class="savings-display">&#8364; 1.840</div>
+        <div class="savings-label">pro Jahr &mdash; bei 8 kWp Anlage</div>
+        <div class="sc-row"><span class="sc-row-label">Investition (nach Foerderung)</span><span class="sc-row-val">~ &#8364; 9.200</span></div>
+        <div class="sc-row"><span class="sc-row-label">Amortisierung</span><span class="sc-row-val good">ca. 5 Jahre</span></div>
+        <div class="sc-row"><span class="sc-row-label">CO&#8322;-Einsparung / Jahr</span><span class="sc-row-val good">3,2 Tonnen</span></div>
+        <div class="sc-bar-wrap">
+          <div class="sc-bar-label"><span>Eigenverbrauch</span><span>72 %</span></div>
+          <div class="sc-bar"><div class="sc-bar-fill" style="--w:72%"></div></div>
+          <div class="sc-bar-label"><span>Netzeinspeisung</span><span>28 %</span></div>
+          <div class="sc-bar"><div class="sc-bar-fill" style="--w:28%;animation-delay:0.3s"></div></div>
+        </div>
+        <div class="sc-foerderung">&#9745; <span>Aktuelle Foerderung: bis zu 160 &#8364; / kWp verfuegbar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-item-icon">&#10003;</span> Zertifizierter Installateur</div>
+    <div class="trust-item"><span class="trust-item-icon">&#127970;</span> Finanzierung ab 50 &#8364; / Monat</div>
+    <div class="trust-item"><span class="trust-item-icon">&#9889;</span> Foerderberatung inklusive</div>
+    <div class="trust-item"><span class="trust-item-icon">&#128737;</span> 15 Jahre Garantie</div>
+    <div class="trust-item"><span class="trust-item-icon">&#128205;</span> Wien, NO &amp; Burgenland</div>
+  </div>
+</div>
+
+<section id="leistungen">
+  <div class="s-inner">
+    <div class="s-header">
+      <p class="s-tag">Unsere Leistungen</p>
+      <h2 class="s-title">Alles aus einer Hand</h2>
+      <p class="s-lead">Von der ersten Beratung bis zur fertigen Anlage &mdash; wir begleiten Sie durch den gesamten Prozess und uebernehmen auch die Foerderantraege.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card"><span class="svc-emoji">&#9728;</span><h3>Photovoltaikanlagen</h3><p>Massgeschneiderte PV-Anlagen fuer Eigenheime, Gewerbeobjekte und Neubauten. Premium-Module von Tier-1-Herstellern mit 25 Jahren Leistungsgarantie.</p><a href="#kontakt" class="svc-link">Mehr erfahren &rarr;</a></div>
+      <div class="svc-card"><span class="svc-emoji">&#128267;</span><h3>Stromspeichersysteme</h3><p>Speichern Sie Ihren selbst produzierten Strom und nutzen ihn auch wenn die Sonne nicht scheint. Systeme von Sungrow, BYD und Huawei.</p><a href="#kontakt" class="svc-link">Mehr erfahren &rarr;</a></div>
+      <div class="svc-card"><span class="svc-emoji">&#128663;</span><h3>Wallboxen / E-Auto</h3><p>Laden Sie Ihr Elektroauto guenstig mit eigenem Solarstrom. Smarte Wallboxen mit App-Steuerung fuer optimalen Eigenverbrauch.</p><a href="#kontakt" class="svc-link">Mehr erfahren &rarr;</a></div>
+      <div class="svc-card"><span class="svc-emoji">&#128203;</span><h3>Foerderberatung</h3><p>Wir kennen alle aktuellen Foerderungen in Wien, NO und Burgenland. Wir uebernehmen die Beantragung &mdash; Sie profitieren maximal.</p><a href="#kontakt" class="svc-link">Mehr erfahren &rarr;</a></div>
+      <div class="svc-card"><span class="svc-emoji">&#128295;</span><h3>Wartung &amp; Service</h3><p>Regelmaessige Ueberpruefung und Wartung Ihrer Anlage fuer maximale Leistung ueber die gesamte Betriebsdauer.</p><a href="#kontakt" class="svc-link">Mehr erfahren &rarr;</a></div>
+      <div class="svc-card"><span class="svc-emoji">&#127959;</span><h3>Bauherren &amp; Gewerbe</h3><p>Spezielle Loesungen fuer Neubauten, Sanierungen und Gewerbeobjekte. Inklusive Netzeinspeisung und Eigenverbrauchsoptimierung.</p><a href="#kontakt" class="svc-link">Mehr erfahren &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="vorteile">
+  <div class="s-inner">
+    <div class="why-grid">
+      <div>
+        <p class="s-tag">Warum CD Green Future</p>
+        <h2 class="s-title light">Ihr verlaesslicher Partner fuer die Energiewende</h2>
+        <div class="why-list">
+          <div class="why-item"><div class="why-num">01</div><div><h4>Lokale Expertise</h4><p>Wir kennen die regionalen Foerderungen, Netzbetreiber und Behoerden in Wien, NO und Burgenland genau.</p></div></div>
+          <div class="why-item"><div class="why-num">02</div><div><h4>Premium-Qualitaet</h4><p>Ausschliesslich Tier-1-Module und zertifizierte Wechselrichter. Keine Kompromisse bei Qualitaet und Sicherheit.</p></div></div>
+          <div class="why-item"><div class="why-num">03</div><div><h4>Rundum-Betreuung</h4><p>Von der Planung bis zur Inbetriebnahme und darueber hinaus &mdash; ein Ansprechpartner fuer alles.</p></div></div>
+          <div class="why-item"><div class="why-num">04</div><div><h4>Transparente Preise</h4><p>Klare Angebote ohne versteckte Kosten. Fixpreisgarantie nach Angebot.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="why-visual">
+          <div class="wv-row"><div><div class="wv-label">&#216; Jahresertrag (8 kWp)</div><div class="wv-sub">Standort Wien</div></div><div style="text-align:right"><div class="wv-val">8.200 kWh</div></div></div>
+          <div class="wv-row"><div><div class="wv-label">Strompreisentwicklung</div><div class="wv-sub">&#216; Oesterreich 2024</div></div><div style="text-align:right"><div class="wv-val">0,27 &#8364;/kWh</div></div></div>
+          <div class="wv-row"><div><div class="wv-label">Einspeisetarif</div><div class="wv-sub">OeMAG Oekostrom</div></div><div style="text-align:right"><div class="wv-val">0,08 &#8364;/kWh</div></div></div>
+          <div class="wv-row"><div><div class="wv-label">CO&#8322;-Einsparung Lifetime</div><div class="wv-sub">25 Jahre Betrieb</div></div><div style="text-align:right"><div class="wv-val" style="color:var(--green)">80 t</div></div></div>
+          <div class="foerderung-box"><h4>bis zu 160 &#8364; / kWp</h4><p>Bundesfoerderung &mdash; jetzt noch sichern!</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kalkulator">
+  <div class="s-inner">
+    <div class="s-header" style="text-align:center">
+      <p class="s-tag">Kostenloser Sparrechner</p>
+      <h2 class="s-title">Wie viel koennen Sie sparen?</h2>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-grid">
+        <div class="calc-field"><label>Jahresstromverbrauch (kWh)</label><input type="number" id="kwh" value="4500"></div>
+        <div class="calc-field"><label>Dachaflaeche (m&#178;)</label><input type="number" id="roof" value="40"></div>
+        <div class="calc-field"><label>Strompreis (&#8364;/kWh)</label><input type="number" id="price" value="0.27" step="0.01"></div>
+        <div class="calc-field"><label>Bundesland</label><select id="state"><option>Wien</option><option>Niederoesterreich</option><option>Burgenland</option></select></div>
+      </div>
+      <div class="calc-result">
+        <div class="cr-main" id="crSaving">&#8364; 1.215</div>
+        <div class="cr-label">geschaetzte Ersparnis pro Jahr</div>
+        <div class="cr-row"><span>Empfohlene Anlagegroesse</span><span id="crSize">6 kWp</span></div>
+        <div class="cr-row"><span>Amortisierung</span><span id="crAmort">~6 Jahre</span></div>
+        <div class="cr-row"><span>Gesamtersparnis (25 J.)</span><span class="pos" id="crTotal">&#8364; 30.375</span></div>
+        <div class="cr-row"><span>CO&#8322;-Einsparung / Jahr</span><span class="pos" id="crCo2">2,5 t</span></div>
+      </div>
+      <button class="calc-cta" onclick="document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})">Jetzt unverbindliches Angebot anfordern &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="s-inner">
+    <div class="s-header" style="text-align:center">
+      <p class="s-tag">So einfach geht's</p>
+      <h2 class="s-title">Ihr Weg zur Solaranlage</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">1</div><h4>Beratung</h4><p>Kostenlose Erstberatung und Bedarfsanalyse</p></div>
+      <div class="step"><div class="step-num">2</div><h4>Planung</h4><p>Individuelle Anlagenplanung &amp; Foerderantrag</p></div>
+      <div class="step"><div class="step-num">3</div><h4>Angebot</h4><p>Transparentes Fixpreisangebot</p></div>
+      <div class="step"><div class="step-num">4</div><h4>Installation</h4><p>Professionelle Montage in 1&ndash;2 Tagen</p></div>
+      <div class="step"><div class="step-num">5</div><h4>Inbetriebnahme</h4><p>Netzanmeldung &amp; Einweisung</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="referenzen">
+  <div class="s-inner">
+    <div class="s-header">
+      <p class="s-tag">Kundenstimmen</p>
+      <h2 class="s-title light">Was unsere Kunden sagen</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Absolut reibungsloser Ablauf von der Beratung bis zur Inbetriebnahme. Das Team war kompetent, puenktlich und hat alles bestens erklaert. Die Anlage laeuft perfekt!"</p><div class="testi-author"><div class="testi-avatar">MH</div><div><div class="testi-name">Michael H.</div><div class="testi-loc">Wien, 14. Bezirk &mdash; 9,8 kWp Anlage</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Dank CD Green Future haben wir unsere Stromkosten um fast 80% gesenkt. Die Foerderberatung war Gold wert &mdash; wir haben viel mehr bekommen als erwartet."</p><div class="testi-author"><div class="testi-avatar">SK</div><div><div class="testi-name">Sandra K.</div><div class="testi-loc">Niederoesterreich &mdash; 12 kWp + Speicher</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="testi-text">"Sehr professionell und zuverlaessig. Die Wallbox wurde perfekt mit der PV-Anlage abgestimmt &mdash; ich lade mein E-Auto jetzt fast kostenlos mit Sonnenstrom."</p><div class="testi-author"><div class="testi-avatar">TW</div><div><div class="testi-name">Thomas W.</div><div class="testi-loc">Wien, 23. Bezirk &mdash; PV + Wallbox</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="s-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="s-tag">Kontakt &amp; Angebot</p>
+        <h2>Jetzt kostenloses Angebot anfordern</h2>
+        <p style="color:var(--gray);margin-bottom:2rem;font-size:15px">Unser Team meldet sich innerhalb von 24 Stunden bei Ihnen. Kostenlos und unverbindlich.</p>
+        <div class="contact-detail"><div class="c-icon">&#128222;</div><div class="c-text"><strong>Telefon</strong><a href="tel:+436601338733">+43 660 1338733</a></div></div>
+        <div class="contact-detail"><div class="c-icon">&#9993;</div><div class="c-text"><strong>E-Mail</strong><a href="mailto:office@cdgreenfuture.com">office@cdgreenfuture.com</a></div></div>
+        <div class="contact-detail"><div class="c-icon">&#128205;</div><div class="c-text"><strong>Standort</strong><span>1230 Wien, Oesterreich</span></div></div>
+        <div class="contact-detail"><div class="c-icon">&#128506;</div><div class="c-text"><strong>Servicegebiet</strong><span>Wien &middot; Niederoesterreich &middot; Burgenland</span></div></div>
+        <div class="foerderung-badge"><div>&#9728;</div><div><h4>Bis zu 160 &#8364; / kWp Foerderung!</h4><p>Jetzt beantragen &mdash; begrenzte Kontingente</p></div></div>
+      </div>
+      <div class="form-box" id="formBox">
+        <h3>Angebot anfordern</h3>
+        <div class="form-row">
+          <div class="fg"><label>Vorname</label><input type="text" id="fn" placeholder="Max"></div>
+          <div class="fg"><label>Nachname</label><input type="text" id="ln" placeholder="Mustermann"></div>
+        </div>
+        <div class="fg"><label>E-Mail</label><input type="email" id="em" placeholder="max@email.at"></div>
+        <div class="fg"><label>Telefon</label><input type="tel" id="ph" placeholder="+43 ..."></div>
+        <div class="fg"><label>PLZ / Ort</label><input type="text" id="plz" placeholder="1230 Wien"></div>
+        <div class="fg"><label>Ich interessiere mich fuer</label><select id="interest"><option>Photovoltaikanlage</option><option>PV-Anlage + Stromspeicher</option><option>PV + Speicher + Wallbox</option><option>Nur Wallbox</option><option>Wartung / Service</option></select></div>
+        <div class="fg"><label>Nachricht (optional)</label><textarea id="msg" placeholder="Dachaflaeche, aktueller Stromverbrauch, Fragen..."></textarea></div>
+        <button class="btn-form" onclick="submitForm()">Kostenlos &amp; unverbindlich anfragen &rarr;</button>
+        <div class="form-ok" id="formOk"><p>&#10003; Vielen Dank! Wir melden uns innerhalb von 24 Stunden.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>CD Green Future GmbH</strong> &middot; 1230 Wien, Oesterreich &middot;
+  <a href="tel:+436601338733">+43 660 1338733</a> &middot;
+  <a href="mailto:office@cdgreenfuture.com">office@cdgreenfuture.com</a><br>
+  <a href="https://www.cdgreenfuture.com/impressum" target="_blank">Impressum</a> &middot;
+  <a href="https://www.cdgreenfuture.com/datenschutzerklaerung" target="_blank">Datenschutz</a> &middot;
+  <a href="https://www.cdgreenfuture.com/agb" target="_blank">AGB</a><br>
+  &copy; 2026 CD Green Future GmbH &middot; Alle Rechte vorbehalten
+</footer>
+
+<button class="fab" id="fab">&#128172;</button>
+<div class="chat-win" id="cw">
+  <div class="ch-head">
+    <div class="ch-av">&#9728;</div>
+    <div class="ch-info"><h4>CD Green Future Assistent</h4><span>Antworten in Sekunden</span></div>
+    <button class="ch-x" id="cClose">&times;</button>
+  </div>
+  <div class="ch-msgs" id="cMsgs"></div>
+  <div class="qr" id="qr">
+    <button class="qrb" onclick="sq(this)">Kosten &amp; Foerderung</button>
+    <button class="qrb" onclick="sq(this)">Wie gross meine Anlage?</button>
+    <button class="qrb" onclick="sq(this)">Amortisierungszeit</button>
+    <button class="qrb" onclick="sq(this)">Wallbox kombinieren?</button>
+    <button class="qrb" onclick="sq(this)">Kontakt aufnehmen</button>
+  </div>
+  <div class="ch-inp">
+    <input type="text" class="chi" id="ci2" placeholder="Ihre Frage zur Solaranlage...">
+    <button class="chs" id="csend">&rarr;</button>
+  </div>
+</div>
+
+<script>
+function calc(){
+  var kwh=parseFloat(document.getElementById('kwh').value)||4500;
+  var roof=parseFloat(document.getElementById('roof').value)||40;
+  var price=parseFloat(document.getElementById('price').value)||0.27;
+  var kWp=Math.min(Math.round(roof/6*2)/2,Math.round(kwh/1000*1.5*2)/2);
+  var annual=kWp*1025;
+  var selfUse=Math.min(annual,kwh)*0.7;
+  var feed=annual-selfUse;
+  var saving=Math.round(selfUse*price+feed*0.08);
+  var invest=Math.round(kWp*1800*0.8);
+  var amort=Math.round(invest/saving);
+  var total=saving*25-invest;
+  var co2=(annual*0.334/1000).toFixed(1);
+  document.getElementById('crSaving').textContent='EUR '+saving.toLocaleString('de-AT');
+  document.getElementById('crSize').textContent=kWp+' kWp';
+  document.getElementById('crAmort').textContent='~'+amort+' Jahre';
+  document.getElementById('crTotal').textContent='EUR '+Math.max(0,total).toLocaleString('de-AT');
+  document.getElementById('crCo2').textContent=co2+' t';
+}
+['kwh','roof','price','state'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+calc();
+
+function submitForm(){
+  var fn=document.getElementById('fn').value.trim(),em=document.getElementById('em').value.trim();
+  if(!fn||!em){alert('Bitte Vorname und E-Mail ausfuellen.');return;}
+  document.querySelector('.btn-form').style.display='none';
+  document.getElementById('formOk').style.display='block';
+}
+
+var open=false,greeted=false,hist=[];
+var GREET="Gruess Gott! Ich bin der digitale Assistent von CD Green Future.\n\nIch helfe Ihnen gerne bei Fragen rund um Photovoltaikanlagen, Stromspeicher, Wallboxen und Foerderungen in Wien, NO und Burgenland. Was moechten Sie wissen?";
+var SYSTEM="Du bist der freundliche Kundenservice-Assistent von CD Green Future GmbH, einem Photovoltaik-Installateur in Wien, NO und Burgenland. Antworte auf Deutsch, professionell und praezise (max. 80 Woerter).\n\nInfos:\n- Adresse: 1230 Wien, Oesterreich\n- Tel: +43 660 1338733\n- E-Mail: office@cdgreenfuture.com\n- Leistungen: PV-Anlagen, Stromspeicher (Sungrow/BYD/Huawei), Wallboxen, Foerderberatung, Wartung\n- Foerderung: bis zu 160 EUR/kWp Bundesfoerderung\n- Finanzierung ab 50 EUR/Monat\n- Preise: ca. 1.500-2.200 EUR/kWp\n- Amortisierung: typisch 5-8 Jahre\n- Garantie: 15 Jahre Anlage, 25 Jahre Module\n- Jahresertrag Wien: ~1.000-1.100 kWh/kWp\nLeite Interessenten immer zum Angebot weiter.";
+
+document.getElementById('fab').addEventListener('click',function(){
+  open=!open;document.getElementById('cw').classList.toggle('open',open);
+  if(open&&!greeted){greeted=true;setTimeout(function(){addMsg(GREET,'bot');},350);}
+});
+document.getElementById('cClose').addEventListener('click',function(){open=false;document.getElementById('cw').classList.remove('open');});
+document.getElementById('csend').addEventListener('click',send);
+document.getElementById('ci2').addEventListener('keydown',function(e){if(e.key==='Enter')send();});
+
+function sq(btn){document.getElementById('ci2').value=btn.textContent.trim();send();}
+function addMsg(txt,type){
+  var c=document.getElementById('cMsgs'),d=document.createElement('div');
+  d.className='msg '+type;d.textContent=txt;c.appendChild(d);c.scrollTop=c.scrollHeight;return d;
+}
+async function send(){
+  var inp=document.getElementById('ci2'),txt=inp.value.trim();if(!txt)return;
+  inp.value='';document.getElementById('qr').style.display='none';
+  addMsg(txt,'user');hist.push({role:'user',content:txt});
+  var td=addMsg('Schreibe...','bot typing');
+  try{
+    var r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages:hist})});
+    var d=await r.json();
+    var rep=d.content&&d.content[0]&&d.content[0].text?d.content[0].text:'Entschuldigung, bitte versuchen Sie es nochmal oder rufen Sie uns an: +43 660 1338733';
+    td.remove();addMsg(rep,'bot');hist.push({role:'assistant',content:rep});
+  }catch(e){td.remove();addMsg('Verbindungsfehler. Bitte rufen Sie uns an: +43 660 1338733','bot');}
+}
+</script>
+</body>
+</html>
